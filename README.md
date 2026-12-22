@@ -107,4 +107,4 @@ Passed 22/22 in x86 and x64 (AutoIt 3.3.18).
 
 ## License
 
-MIT - Copyright (c) 2026 Kalilou Sagnon (Numeric1). See `LICENSE`.
+MIT - Copyright (c) 2026 Numeric1. See `LICENSE`.

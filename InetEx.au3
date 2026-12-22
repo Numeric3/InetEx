@@ -8,9 +8,9 @@
 ;                  UTF-8 aware, timeouts, status and headers), DNS through getaddrinfo
 ;                  (IPv4 and IPv6), a strict RFC 3986 URL codec, and TLS mail through CDO.
 ;                  It replaces Inet.au3's fragile parts (see the design notes).
-; Author ........: Kalilou Sagnon (Numeric1)
+; Author ........: Numeric1
 ; Link ..........: https://github.com/Numeric3
-; License .......: MIT, Copyright (c) 2026 Kalilou Sagnon. Keep this header in any copy.
+; License .......: MIT, Copyright (c) 2026 Numeric1. Keep this header in any copy.
 ; -------------------------------------------------------------------------------------------------------------------------------
 ; FUNCTION INDEX (alphabetical inside each group; the full header of each one is in the file)
 ;   DNS
@@ -83,7 +83,7 @@ EndFunc   ;==>__IE_ComHandler
 ; Parameters ....: $sText       - The text (bytes; a UTF-8 string is encoded as its bytes).
 ;                  $bSpaceAsPlus - True for form encoding (space becomes '+').
 ; Return values .: The encoded text.
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Unlike Inet.au3's _INetExplorerCapable, the quote, the ampersand and
 ;                  every reserved character are escaped: no argument injection is left.
 ; Related .......: _IE_UrlDecode
@@ -112,7 +112,7 @@ EndFunc   ;==>_IE_UrlEncode
 ; Parameters ....: $sText       - The encoded text.
 ;                  $bPlusIsSpace - True for form encoding.
 ; Return values .: The decoded text (bytes).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Related .......: _IE_UrlEncode
 ; ===============================================================================================================================
 Func _IE_UrlDecode($sText, $bPlusIsSpace = False)
@@ -145,7 +145,7 @@ EndFunc   ;==>_IE_UrlDecode
 ;                  $sName    - The header name (case-insensitive).
 ; Return values .: Success: the trimmed value.
 ;                  Failure: "" with @error = 1 when the header is absent.
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: The first occurrence wins (Set-Cookie repeats).
 ; ===============================================================================================================================
 Func _IE_HeaderValue($sHeaders, $sName)
@@ -206,7 +206,7 @@ EndFunc   ;==>__IE_HttpRequest
 ;                  $iTimeoutMs - Connect/send/receive timeout in milliseconds.
 ; Return values .: Success: the HTTP status (200, 404... - the request worked even for a 404).
 ;                  Failure: 0 with @error = 1 (COM or call, @extended = COM error).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Tested offline against a local server in Theoremes\T87_InetEx.au3.
 ; Related .......: _IE_HttpGetText, _IE_HttpGetToFile
 ; ===============================================================================================================================
@@ -227,7 +227,7 @@ EndFunc   ;==>_IE_HttpGet
 ;                  $sText - Receives the decoded body.
 ;                  $iTimeoutMs - Timeout.
 ; Return values .: Success: the HTTP status. Failure: 0 with @error from _IE_HttpGet.
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: This is the fix of _INetGetSource, which always decoded as ANSI.
 ; Related .......: _IE_HttpGet
 ; ===============================================================================================================================
@@ -255,7 +255,7 @@ EndFunc   ;==>_IE_HttpGetText
 ;                  $iTimeoutMs - Timeout.
 ; Return values .: Success: the number of bytes written.
 ;                  Failure: 0 with @error = 1/2 (request, see _IE_HttpGet) or 4 (file).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; ===============================================================================================================================
 Func _IE_HttpGetToFile($sUrl, $sFile, $iTimeoutMs = 30000)
 	Local $vBody
@@ -280,7 +280,7 @@ EndFunc   ;==>_IE_HttpGetToFile
 ; Return values .: Success: the HTTP status (>= 100), and the response body is left in @extended? no:
 ;                  Success: the HTTP status. The response body is discarded.
 ;                  Failure: 0 with @error = 1/2 (see _IE_HttpGet).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; ===============================================================================================================================
 Func _IE_HttpPost($sUrl, $vData, $sContentType = "application/x-www-form-urlencoded", $iTimeoutMs = 30000)
 	Local $vBody, $iStatus, $sHeaders
@@ -304,7 +304,7 @@ EndFunc   ;==>_IE_HttpPost
 ;                  "1.2.3.4" or "2001:db8::1" strings.
 ;                  Failure: 0 with @error = 1 (DllCall), 2 (Winsock initialization) or
 ;                  3 (@extended = the getaddrinfo error code).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: As good as the system resolver; no caching is done here.
 ; Related .......: None - this replaces the x64-broken _TCPIpToName.
 ; ===============================================================================================================================
@@ -372,7 +372,7 @@ EndFunc   ;==>_IE_DnsLookup
 ; Return values .: Success: 1.
 ;                  Failure: 0 with @error = 1 (COM unavailable), 2 (bad argument),
 ;                  3 (send failed, @extended = the COM error number).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Needs the CDO objects (cdoex.dll / cdosys.dll, present on Windows).
 ;                  NOT covered by the self-test (it would need a real server).
 ; Related .......: None (this replaces _INetSmtpMail).
